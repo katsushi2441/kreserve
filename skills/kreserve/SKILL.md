@@ -16,6 +16,7 @@ PHP のみ・DBなし(JSON台帳)・レンタルサーバーで動く。
 | `kreserve.php` | お客様向け予約ページ | 改造時のみ |
 | `kreserve_admin.php` | 管理画面(予約をさばく) | 改造時のみ |
 | `kreserve_lib.php` | 台帳・枠計算・メール | 改造時のみ |
+| `kreserve_api.php` / `kreserve_mcp.php` | AI の窓口(読むだけ)と手元のブリッジ。台帳を書く処理を足さない | 改造時のみ |
 | `kres_data/bookings.json` | 予約台帳(個人情報) | **直接編集禁止** |
 
 ## よくある依頼と正しいやり方

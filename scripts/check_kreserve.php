@@ -116,6 +116,11 @@ ok(kres_day_mark($wed, 60, array()) === '−', '定休日は−');
 $mark = kres_day_mark($day, 60, kres_load());
 ok(in_array($mark, array('○', '△'), true), '一部埋まりでも受付日は○か△', $mark);
 
+/* ---- AI の窓口(読むだけ) ---- */
+$api = file_get_contents(dirname(__DIR__) . '/public/kreserve_api.php');
+ok(strpos($api, 'if (strlen($token) < 32) { http_response_code(404); exit; }') !== false, 'AI の窓口: 合言葉が無ければ閉じている');
+ok(strpos($api, 'kres_update(') === false && strpos($api, "'email' =>") === false && strpos($api, "'token' =>") === false, 'AI の窓口: 台帳を書かず、メールとキャンセル用トークンを返さない');
+
 array_map('unlink', glob(KRES_DATA_DIR . '/*'));
 @rmdir(KRES_DATA_DIR);
 

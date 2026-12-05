@@ -67,6 +67,13 @@ define('KRES_ADMIN_PASSWORD_HASH', '');
 // ---- 見た目 ----
 define('KRES_ACCENT_COLOR', '#2f6bd8');   // 予約ページのテーマ色
 
+// ---- AI の窓口(MCP・読むだけ) ----
+// Claude などの AI に、予約・空き枠・月の集計を読ませる(kreserve_api.php)。予約の追加・キャンセルはできず、
+// お客様のメールアドレスとキャンセル用の URL は渡さない。呼び出しは kres_data/api_log.json に残る。
+// 合言葉は php -r "echo bin2hex(random_bytes(32));" で作る(32文字以上)。空なら窓口は閉じている。
+// 手元の PC には kreserve_mcp.php を置く(使い方はそのファイルの先頭)。
+define('KRES_API_TOKEN', '');
+
 // ---- デモモード ----
 // true にするとメールを送らず、デモである旨を画面に表示します。
 define('KRES_DEMO', false);
