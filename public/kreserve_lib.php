@@ -111,17 +111,25 @@ function kres_valid_date($date) {
 }
 
 function kres_overlap_count($date, $time, $minutes, $bookings, $ignore_id) {
+    // その時間帯の中で「同時に重なっている数」のいちばん多いところを返す。
+    // 続けて入った2件（10時〜11時・11時〜12時）は、10時〜12時から見ても同時には1件。
     $s = strtotime($date . ' ' . $time);
     $e = $s + $minutes * 60;
-    $n = 0;
+    $hit = array();
     foreach ($bookings as $b) {
         if ($b['status'] !== 'confirmed' || $b['date'] !== $date) { continue; }
         if ($ignore_id !== '' && $b['id'] === $ignore_id) { continue; }
         $bs = strtotime($b['date'] . ' ' . $b['time']);
         $be = $bs + (int)$b['minutes'] * 60;
-        if ($s < $be && $bs < $e) { $n++; }
+        if ($s < $be && $bs < $e) { $hit[] = array($bs, $be); }
     }
-    return $n;
+    $peak = 0;
+    foreach ($hit as $h) {
+        $at = max($s, $h[0]); $n = 0;
+        foreach ($hit as $x) { if ($x[0] <= $at && $at < $x[1]) { $n++; } }
+        if ($n > $peak) { $peak = $n; }
+    }
+    return $peak;
 }
 
 function kres_slot_free($date, $time, $minutes, $bookings, $ignore_id = '') {
@@ -290,11 +298,16 @@ function kres_session_start($name) {
     if (session_status() !== PHP_SESSION_ACTIVE) {
         session_name($name);
         $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
-        @session_set_cookie_params(0, '/', '', $secure, true);
+        // Cookie は置いたフォルダの中だけで効かせる（同じドメインに2店置いても混ざらないように）
+        $path = rtrim(str_replace('\\', '/', dirname((string)$_SERVER['SCRIPT_NAME'])), '/') . '/';
+        @session_set_cookie_params(0, $path, '', $secure, true);
         @session_start();
     }
     if (empty($_SESSION['kres_csrf'])) { $_SESSION['kres_csrf'] = kres_random_hex(16); }
 }
+
+/** ログインの印。置いたフォルダとパスワードごとに違う値なので、別の店の印では入れない。パスワードを変えるとログインし直しになる */
+function kres_admin_mark() { return hash('sha256', __DIR__ . '|' . KRES_ADMIN_PASSWORD_HASH); }
 
 function kres_csrf_field() {
     return '<input type="hidden" name="csrf" value="' . kres_h($_SESSION['kres_csrf']) . '">';

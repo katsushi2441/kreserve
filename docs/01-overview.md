@@ -65,6 +65,6 @@
 3. `public/` の中身をサーバーへFTPアップロード（`kres_data/.htaccess` も忘れずに）
 4. `https://あなたのドメイン/kreserve.php` が予約ページ、
    `kreserve_admin.php` が管理画面
-5. 検証: `php scripts/check_kreserve.php`（25件全部OKになること）
+5. 検証: `php scripts/check_kreserve.php`（27件全部OKになること）
 
 PHP 5.6以上で動く（8.3まで確認済み）。DB・Composer・npm 不要。

@@ -6,4 +6,4 @@
 - docs/01-overview.md — 設計(ダブルブッキング防止の仕組みが最重要)
 - docs/02-customize.md — 改造レシピ
 
-変更後は `php scripts/check_kreserve.php` で25件全部通ることを確認する。
+変更後は `php scripts/check_kreserve.php` で27件全部通ることを確認する。

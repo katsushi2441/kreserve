@@ -14,7 +14,8 @@ require_once __DIR__ . '/kreserve_lib.php';
 
 kres_session_start('KRESADMSESSID');
 
-$logged_in = !empty($_SESSION['kres_admin']);
+$logged_in = KRES_ADMIN_PASSWORD_HASH !== '' && isset($_SESSION['kres_admin']) && is_string($_SESSION['kres_admin'])
+    && hash_equals(kres_admin_mark(), $_SESSION['kres_admin']);
 
 /* ---- ログイン/ログアウト ---- */
 
@@ -26,7 +27,7 @@ $login_err = '';
 if (!$logged_in && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['password'])) {
     if (KRES_ADMIN_PASSWORD_HASH !== '' && kres_csrf_ok()
         && password_verify((string)$_POST['password'], KRES_ADMIN_PASSWORD_HASH)) {
-        $_SESSION['kres_admin'] = true;
+        $_SESSION['kres_admin'] = kres_admin_mark();
         session_regenerate_id(true);
         header('Location: ' . basename(__FILE__)); exit;
     }
