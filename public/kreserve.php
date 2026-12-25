@@ -85,13 +85,13 @@ if (isset($_GET['done'])) {
     if ($b && $b['status'] === 'confirmed') {
         $cancel_url = kres_base_url() . '?cancel=' . $b['token'];
         echo '<div class="ok">ご予約を承りました。'
-            . ($b['email'] !== '' ? '確認メールをお送りしました。' : '') . '</div>'
+            . ($b['email'] === '' ? '' : (kres_is_demo() ? 'デモのため、確認メールは送っていません。' : '確認メールをお送りしました。')) . '</div>'
             . '<h2>ご予約内容</h2><div class="card">';
         foreach (kres_booking_lines($b) as $line) { echo kres_h($line) . '<br>'; }
         echo '</div><h2>キャンセルする場合</h2><div class="card">'
             . '<p class="muted" style="margin:0 0 6px">下のURLから開始' . KRES_CANCEL_HOURS_BEFORE
             . '時間前までキャンセルできます。このページを閉じる前に控えてください'
-            . ($b['email'] !== '' ? '（確認メールにも記載しています）' : '') . '。</p>'
+            . ($b['email'] !== '' && !kres_is_demo() ? '（確認メールにも記載しています）' : '') . '。</p>'
             . '<a href="?cancel=' . kres_h($b['token']) . '" style="word-break:break-all;font-size:12.5px">'
             . kres_h($cancel_url) . '</a></div>';
     } else {

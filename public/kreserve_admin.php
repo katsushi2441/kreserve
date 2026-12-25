@@ -174,10 +174,15 @@ for ($i = 0; $i <= 13; $i++) {
 echo '</div>';
 
 $day = array();
-foreach ($all as $b) { if ($b['date'] === $view_date) { $day[] = $b; } }
+$day_ok = 0;   // 見出しの件数は、取り消したものを数えない（日付の札と同じ数え方）
+foreach ($all as $b) {
+    if ($b['date'] !== $view_date) { continue; }
+    $day[] = $b;
+    if ($b['status'] === 'confirmed') { $day_ok++; }
+}
 echo '<h2>' . kres_h(date('Y年n月j日', strtotime($view_date . ' 12:00:00')))
     . '(' . $w[(int)date('w', strtotime($view_date . ' 12:00:00'))] . ') — 予約 '
-    . count($day) . '件</h2>';
+    . $day_ok . '件' . (count($day) > $day_ok ? '（ほかに取消 ' . (count($day) - $day_ok) . '件）' : '') . '</h2>';
 kres_admin_table($day);
 
 /* --- 手動追加 --- */
@@ -204,7 +209,7 @@ kres_foot();
 /* ---- 一覧表 ---- */
 function kres_admin_table($rows) {
     if (!$rows) { echo '<p class="muted">予約はありません。</p>'; return; }
-    echo '<div style="overflow-x:auto"><table><tr><th>時刻</th><th>メニュー</th><th>お名前</th><th>連絡先</th><th>状態</th><th></th></tr>';
+    echo '<div style="overflow-x:auto"><table style="min-width:640px"><tr><th>時刻</th><th>メニュー</th><th>お名前</th><th>連絡先</th><th>状態</th><th></th></tr>';
     foreach ($rows as $b) {
         $sv = kres_service($b['service']);
         echo '<tr><td><b>' . kres_h($b['date'] === date('Y-m-d') ? $b['time'] : $b['date'] . ' ' . $b['time'])
