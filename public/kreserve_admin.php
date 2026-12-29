@@ -60,8 +60,8 @@ if (isset($_GET['csv']) && preg_match('/^\d{4}-\d{2}$/', (string)$_GET['csv'])) 
     foreach (kres_load() as $b) {
         if (strpos($b['date'], $month) !== 0) { continue; }
         $sv = kres_service($b['service']);
-        fputcsv($out, array($b['id'], $b['date'], $b['time'], $sv ? $sv['name'] : $b['service'],
-            $b['minutes'], $b['name'], $b['phone'], $b['email'], $b['status'], $b['note'], $b['created_at']));
+        fputcsv($out, array_map('kres_csv_cell', array($b['id'], $b['date'], $b['time'], $sv ? $sv['name'] : $b['service'],
+            $b['minutes'], $b['name'], $b['phone'], $b['email'], $b['status'], $b['note'], $b['created_at'])));
     }
     fclose($out); exit;
 }

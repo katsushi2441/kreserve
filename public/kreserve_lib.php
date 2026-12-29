@@ -316,3 +316,8 @@ function kres_csrf_field() {
 function kres_csrf_ok() {
     return isset($_POST['csrf']) && hash_equals($_SESSION['kres_csrf'], (string)$_POST['csrf']);
 }
+
+/** CSV の1マス。「=」などで始まる文字を、表計算ソフトに式と読ませない（先頭に ' を付けて文字にする） */
+function kres_csv_cell($v) {
+    return is_string($v) && preg_match('/^\s*[=+\-@＝＋－＠]/u', $v) ? "'" . $v : $v;
+}

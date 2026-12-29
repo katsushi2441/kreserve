@@ -121,6 +121,11 @@ $api = file_get_contents(dirname(__DIR__) . '/public/kreserve_api.php');
 ok(strpos($api, 'if (strlen($token) < 32) { http_response_code(404); exit; }') !== false, 'AI の窓口: 合言葉が無ければ閉じている');
 ok(strpos($api, 'kres_update(') === false && strpos($api, "'email' =>") === false && strpos($api, "'token' =>") === false, 'AI の窓口: 台帳を書かず、メールとキャンセル用トークンを返さない');
 
+echo "\n[8] CSV\n";
+ok(kres_csv_cell('=1+1') === "'=1+1" && kres_csv_cell(' ＝1+1') === "' ＝1+1" && kres_csv_cell('+81901234') === "'+81901234" && kres_csv_cell('@x') === "'@x", '式に読める文字は、先頭に \' が付く');
+ok(kres_csv_cell('山田 花子') === '山田 花子' && kres_csv_cell('090-1234-5678') === '090-1234-5678' && kres_csv_cell(60) === 60 && kres_csv_cell('') === '', '普通の名前・電話・数は変わらない');
+ok(strpos(file_get_contents(dirname(__DIR__) . '/public/kreserve_admin.php'), "array_map('kres_csv_cell'") !== false, '月別CSV の書き出しで使っている');
+
 array_map('unlink', glob(KRES_DATA_DIR . '/*'));
 @rmdir(KRES_DATA_DIR);
 

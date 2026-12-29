@@ -13,7 +13,7 @@
 
 ## 設置
 
-docs/01-overview.md の「設置手順」参照。検証は `php scripts/check_kreserve.php`(27件)。
+docs/01-overview.md の「設置手順」参照。検証は `php scripts/check_kreserve.php`(30件)。
 
 ## ライセンス
 

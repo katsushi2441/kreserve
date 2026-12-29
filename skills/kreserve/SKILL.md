@@ -53,11 +53,11 @@ PHP のみ・DBなし(JSON台帳)・レンタルサーバーで動く。
    `isset()` で守る(古い予約が読めなくなるため)。
 3. 出力は必ず `kres_h()` を通す(XSS)。POSTは必ず `kres_csrf_ok()` を確認する。
 4. `kres_data/` はWebから読めない(.htaccess)。この deny は絶対に外さない。
-5. 変更後は `php scripts/check_kreserve.php` を実行し、27件全部通ることを確認する。
+5. 変更後は `php scripts/check_kreserve.php` を実行し、30件全部通ることを確認する。
 
 ## 動作確認のしかた
 
 ```bash
 php -l kreserve.php && php -l kreserve_admin.php && php -l kreserve_lib.php
-php scripts/check_kreserve.php   # 枠計算・ダブルブッキング防止の検証27件
+php scripts/check_kreserve.php   # 枠計算・ダブルブッキング防止の検証30件
 ```
